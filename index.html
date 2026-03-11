@@ -236,7 +236,7 @@ function renderLogin(){
 
 window.login=function(id){
   uid=id;const me=MEMBERS.find(m=>m.id===id);
-  document.getElementById('user-badge').innerHTML=`<div style="display:flex;align-items:center;gap:8px;padding:6px 14px;background:${m.color}12;border-radius:99px;border:1.5px solid ${me.color}25;".replace('m.color',me.color)><div style="width:28px;height:28px;border-radius:8px;background:${me.color}20;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:${me.color};">${me.avatar}</div><span style="font-size:13px;font-weight:800;color:${me.color};">${me.name}</span></div>`;
+  document.getElementById('user-badge').innerHTML='<div style="display:flex;align-items:center;gap:8px;padding:6px 14px;background:'+me.color+'18;border-radius:99px;border:1.5px solid '+me.color+'35;"><div style="width:28px;height:28px;border-radius:8px;background:'+me.color+'25;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:'+me.color+';">'+me.avatar+'</div><span style="font-size:13px;font-weight:800;color:'+me.color+';">'+me.name+'</span></div>';
   document.getElementById('screen-login').style.display='none';
   document.getElementById('screen-app').style.display='block';
   switchTab('checklist');
