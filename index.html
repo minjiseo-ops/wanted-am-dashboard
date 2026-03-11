@@ -7,41 +7,43 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Noto Sans KR',sans-serif;background:#0D1117;color:#E2E8F0;min-height:100vh;}
+body{font-family:'Noto Sans KR',sans-serif;background:#F1F5F9;color:#1E293B;min-height:100vh;}
 button,input,select,textarea{font-family:inherit;}
 ::-webkit-scrollbar{width:5px;height:5px;}
-::-webkit-scrollbar-thumb{background:#21262D;border-radius:99px;}
+::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:99px;}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.card{background:#161B22;border:1px solid #21262D;border-radius:16px;padding:20px;}
-.inp{width:100%;background:#0D1117;border:1.5px solid #21262D;border-radius:8px;padding:9px 12px;font-size:14px;color:#E2E8F0;outline:none;transition:border .2s;}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.inp{width:100%;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:8px;padding:9px 12px;font-size:14px;color:#1E293B;outline:none;transition:border .2s;}
+.inp:focus{border-color:#3B82F6;background:#fff;}
 textarea.inp{resize:vertical;min-height:68px;}
-.bar-wrap{height:6px;background:#ffffff12;border-radius:99px;overflow:hidden;}
+.bar-wrap{height:6px;background:#E2E8F0;border-radius:99px;overflow:hidden;}
 .bar-fill{height:100%;border-radius:99px;transition:width .6s ease;}
-.tab-btn{padding:16px 20px;font-weight:700;font-size:13px;border:none;background:transparent;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;color:#6B7280;transition:all .2s;}
-#toast{position:fixed;top:20px;right:20px;z-index:9999;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .3s;}
-#toast.show{opacity:1;}#toast.ok{background:#065F46;color:#6EE7B7;}#toast.err{background:#7f1d1d;color:#FCA5A5;}#toast.info{background:#1E3A5F;color:#93C5FD;}
-#modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);}
+.tab-btn{padding:16px 20px;font-weight:700;font-size:13px;border:none;background:transparent;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;color:#94A3B8;transition:all .2s;}
+#toast{position:fixed;top:20px;right:20px;z-index:9999;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .3s;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+#toast.show{opacity:1;}
+#toast.ok{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;}
+#toast.err{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;}
+#toast.info{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;}
+#modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:500;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);}
 #modal-overlay.open{display:flex;}
-#modal-box{background:#161B22;border:1px solid #21262D;border-radius:20px;padding:28px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;}
-#spinner{position:fixed;inset:0;background:#0D1117;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:8888;transition:opacity .4s;}
+#modal-box{background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:28px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.15);}
+#spinner{position:fixed;inset:0;background:#F1F5F9;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:8888;transition:opacity .4s;}
 #spinner.hide{opacity:0;pointer-events:none;}
-.spin-ring{width:48px;height:48px;border:3px solid #21262D;border-top-color:#3B82F6;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:16px;}
-#sync-status{font-size:11px;transition:all .3s;}
+.spin-ring{width:48px;height:48px;border:3px solid #E2E8F0;border-top-color:#3B82F6;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:16px;}
 </style>
 </head>
 <body>
 
-<div id="spinner"><div class="spin-ring"></div><p style="color:#475569;font-size:14px;" id="spinner-msg">Firebase 연결 중...</p></div>
+<div id="spinner"><div class="spin-ring"></div><p style="color:#94A3B8;font-size:14px;" id="spinner-msg">Firebase 연결 중...</p></div>
 <div id="toast"></div>
 
 <!-- MODAL -->
 <div id="modal-overlay">
   <div id="modal-box">
-    <h2 id="modal-title" style="font-weight:800;font-size:18px;margin-bottom:20px;color:#F1F5F9;">태스크 추가</h2>
+    <h2 id="modal-title" style="font-weight:800;font-size:18px;margin-bottom:20px;color:#0F172A;">태스크 추가</h2>
     <div style="display:flex;flex-direction:column;gap:13px;">
-      <div><label style="display:block;font-size:11px;font-weight:700;color:#64748B;margin-bottom:5px;text-transform:uppercase;">제목 *</label><input id="f-title" class="inp" type="text" placeholder="업무 제목"></div>
-      <div><label style="display:block;font-size:11px;font-weight:700;color:#64748B;margin-bottom:5px;text-transform:uppercase;">상세 내용</label><textarea id="f-content" class="inp" placeholder="간단한 설명"></textarea></div>
+      <div><label style="display:block;font-size:11px;font-weight:700;color:#64748B;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em;">제목 *</label><input id="f-title" class="inp" type="text" placeholder="업무 제목"></div>
+      <div><label style="display:block;font-size:11px;font-weight:700;color:#64748B;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em;">상세 내용</label><textarea id="f-content" class="inp" placeholder="간단한 설명"></textarea></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div><label style="display:block;font-size:11px;font-weight:700;color:#64748B;margin-bottom:5px;">페이즈</label>
           <select id="f-phase" class="inp"><option value="1">1단계: 데일리 루틴</option><option value="2">2단계: 온보딩</option><option value="3">3단계: 고객 관리</option><option value="4">4단계: 광고/세일즈</option><option value="5">5단계: 운영 효율화</option></select></div>
@@ -51,24 +53,22 @@ textarea.inp{resize:vertical;min-height:68px;}
       <div><label style="display:block;font-size:11px;font-weight:700;color:#64748B;margin-bottom:5px;">기한/타이밍</label><input id="f-deadline" class="inp" type="text" placeholder="예: 오전 10시, 매주, 수시"></div>
     </div>
     <div style="display:flex;gap:10px;margin-top:20px;">
-      <button onclick="closeModal()" style="flex:1;padding:11px;border-radius:12px;border:1px solid #21262D;background:transparent;color:#64748B;font-weight:700;cursor:pointer;">취소</button>
+      <button onclick="closeModal()" style="flex:1;padding:11px;border-radius:12px;border:1px solid #E2E8F0;background:#F8FAFC;color:#64748B;font-weight:700;cursor:pointer;">취소</button>
       <button id="modal-save-btn" style="flex:1;padding:11px;border-radius:12px;border:none;color:#fff;font-weight:700;cursor:pointer;" onclick="submitTask()">저장</button>
     </div>
   </div>
 </div>
 
 <!-- LOGIN -->
-<div id="screen-login" style="min-height:100vh;display:none;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden;">
-  <div style="position:absolute;top:-20%;left:-10%;width:600px;height:600px;background:radial-gradient(circle,#1E3A5F40,transparent 70%);pointer-events:none;"></div>
-  <div style="position:absolute;bottom:-10%;right:-5%;width:500px;height:500px;background:radial-gradient(circle,#064E3B30,transparent 70%);pointer-events:none;"></div>
-  <div style="width:100%;max-width:520px;position:relative;z-index:1;">
+<div id="screen-login" style="min-height:100vh;display:none;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#EFF6FF 0%,#F0FDF4 100%);">
+  <div style="width:100%;max-width:540px;">
     <div style="text-align:center;margin-bottom:44px;">
       <div style="font-size:54px;margin-bottom:14px;">🏢</div>
-      <h1 style="color:#F8FAFC;font-size:30px;font-weight:900;letter-spacing:-1px;">원티드 AM 대시보드</h1>
-      <p style="color:#475569;font-size:14px;margin-top:10px;">팀원을 선택하고 오늘의 업무를 시작하세요</p>
-      <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;">
-        <span id="online-dot" style="width:8px;height:8px;border-radius:50%;background:#34D399;display:inline-block;"></span>
-        <span id="sync-status" style="font-size:11px;color:#34D399;">실시간 연결됨</span>
+      <h1 style="color:#0F172A;font-size:30px;font-weight:900;letter-spacing:-1px;">원티드 AM 대시보드</h1>
+      <p style="color:#64748B;font-size:14px;margin-top:10px;">팀원을 선택하고 오늘의 업무를 시작하세요</p>
+      <div style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#ECFDF5;border:1px solid #A7F3D0;padding:5px 14px;border-radius:99px;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#10B981;display:inline-block;"></span>
+        <span style="font-size:11px;color:#065F46;font-weight:700;">실시간 연결됨</span>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;" id="member-cards"></div>
@@ -77,7 +77,7 @@ textarea.inp{resize:vertical;min-height:68px;}
 
 <!-- APP -->
 <div id="screen-app" style="display:none;">
-  <header style="background:#161B22;border-bottom:1px solid #21262D;padding:0 20px;position:sticky;top:0;z-index:100;">
+  <header style="background:#fff;border-bottom:1px solid #E2E8F0;padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06);">
     <div style="max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <nav style="display:flex;" id="main-tabs">
         <button class="tab-btn" data-tab="checklist" onclick="switchTab('checklist')">✅ 체크리스트</button>
@@ -85,21 +85,20 @@ textarea.inp{resize:vertical;min-height:68px;}
         <button class="tab-btn" data-tab="team"      onclick="switchTab('team')">👥 팀 현황</button>
       </nav>
       <div style="display:flex;align-items:center;gap:10px;">
-        <span id="sync-dot" style="width:8px;height:8px;border-radius:50%;background:#34D399;display:inline-block;transition:background .3s;"></span>
+        <span id="sync-dot" style="width:8px;height:8px;border-radius:50%;background:#10B981;display:inline-block;transition:background .3s;"></span>
         <div id="user-badge"></div>
-        <button onclick="logout()" style="padding:6px 12px;border-radius:8px;border:1px solid #21262D;background:transparent;color:#64748B;font-size:12px;font-weight:600;cursor:pointer;">전환</button>
+        <button onclick="logout()" style="padding:6px 14px;border-radius:8px;border:1px solid #E2E8F0;background:#F8FAFC;color:#64748B;font-size:12px;font-weight:600;cursor:pointer;">전환</button>
       </div>
     </div>
   </header>
-  <div id="tab-checklist" style="max-width:1300px;margin:0 auto;padding:20px 16px;"></div>
-  <div id="tab-kpi"       style="max-width:1300px;margin:0 auto;padding:20px 16px;display:none;"></div>
-  <div id="tab-team"      style="max-width:1300px;margin:0 auto;padding:20px 16px;display:none;"></div>
+  <div id="tab-checklist" style="max-width:1300px;margin:0 auto;padding:24px 16px;"></div>
+  <div id="tab-kpi"       style="max-width:1300px;margin:0 auto;padding:24px 16px;display:none;"></div>
+  <div id="tab-team"      style="max-width:1300px;margin:0 auto;padding:24px 16px;display:none;"></div>
 </div>
 
-<!-- Firebase SDK -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, set, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDie_uQWOjrpNi9O2Bc-J-ofl3KiSb2NYw",
@@ -110,11 +109,9 @@ const firebaseConfig = {
   messagingSenderId: "985748851210",
   appId: "1:985748851210:web:615b29a884fbc89eb42df3"
 };
-
 const app = initializeApp(firebaseConfig);
 const db  = getDatabase(app);
 
-// ── CONFIG ──────────────────────────────────────
 const MEMBERS=[
   {id:"jungminjo",  name:"정민조",avatar:"정",color:"#3B82F6"},
   {id:"shinbonghun",name:"신봉훈",avatar:"신",color:"#10B981"},
@@ -180,7 +177,7 @@ const DEFAULT_TASKS=[
   {id:50,phase:5,title:"성과 리뷰 & AM 역량 미팅",imp:"중",deadline:"매주",content:"베스트 프랙티스 공유 및 협업 논의"},
 ];
 
-const IMP_S={상:{bg:"#450a0a",color:"#FCA5A5",border:"#7f1d1d"},중:{bg:"#451a03",color:"#FCD34D",border:"#78350f"},하:{bg:"#052e16",color:"#6EE7B7",border:"#064e3b"}};
+const IMP_S={상:{bg:"#FEF2F2",color:"#DC2626",border:"#FECACA"},중:{bg:"#FFFBEB",color:"#D97706",border:"#FDE68A"},하:{bg:"#F0FDF4",color:"#16A34A",border:"#BBF7D0"}};
 const todayKey=()=>new Date().toISOString().slice(0,10);
 const weekKey=()=>{const d=new Date(),j=new Date(d.getFullYear(),0,1);return `${d.getFullYear()}-W${String(Math.ceil((((d-j)/86400000)+j.getDay()+1)/7)).padStart(2,'0')}`;};
 const monthKey=()=>new Date().toISOString().slice(0,7);
@@ -188,124 +185,97 @@ const getPK=p=>p==='daily'?todayKey():p==='weekly'?weekKey():monthKey();
 const emptyGoals=()=>({response:0,position:0,newpost:0,revenue:0});
 const emptyData=()=>({tasks:DEFAULT_TASKS.map(t=>({...t,completed:false})),kpi:{daily:{goals:emptyGoals(),actuals:{}},weekly:{goals:emptyGoals(),actuals:{}},monthly:{goals:emptyGoals(),actuals:{}}}});
 
-// ── STATE ──
-let uid=null, activeTab='checklist', period='daily', phaseF=0, impF='all', editTaskId=null;
+let uid=null,activeTab='checklist',period='daily',phaseF=0,impF='all',editTaskId=null;
 let allData={};
-let unsubscribers=[];
 
-// ── HELPERS ──
 function toast(msg,type='ok'){const el=document.getElementById('toast');el.textContent=msg;el.className='show '+type;clearTimeout(el._t);el._t=setTimeout(()=>el.className='',2400);}
-function bar(pct,color,h=6){const c=color||(pct>=100?'#34D399':pct>=70?'#FCD34D':'#F87171');return `<div class="bar-wrap" style="height:${h}px;"><div class="bar-fill" style="width:${Math.min(pct,100)}%;background:${c};"></div></div>`;}
-function ring(pct,color,size=110){const r=(size-12)/2,c=2*Math.PI*r;return `<svg width="${size}" height="${size}" style="transform:rotate(-90deg);display:block;"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#ffffff10" stroke-width="10"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="10" stroke-dasharray="${c*Math.min(pct,100)/100} ${c}" stroke-linecap="round" style="transition:stroke-dasharray .7s ease;"/></svg>`;}
-function setSyncDot(ok){const d=document.getElementById('sync-dot');if(d)d.style.background=ok?'#34D399':'#F43F5E';}
-
-// ── FIREBASE READ/WRITE ──
+function bar(pct,color,h=6){const c=color||(pct>=100?'#10B981':pct>=70?'#F59E0B':'#EF4444');return `<div class="bar-wrap" style="height:${h}px;"><div class="bar-fill" style="width:${Math.min(pct,100)}%;background:${c};"></div></div>`;}
+function ring(pct,color,size=110){const r=(size-12)/2,c=2*Math.PI*r;return `<svg width="${size}" height="${size}" style="transform:rotate(-90deg);display:block;"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="10"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="10" stroke-dasharray="${c*Math.min(pct,100)/100} ${c}" stroke-linecap="round" style="transition:stroke-dasharray .7s ease;"/></svg>`;}
+function setSyncDot(ok){const d=document.getElementById('sync-dot');if(d)d.style.background=ok?'#10B981':'#EF4444';}
 function D(){return allData[uid]||emptyData();}
 async function saveD(data){
-  allData[uid]=data;
-  setSyncDot(false);
-  try{
-    await set(ref(db,'users/'+uid), JSON.parse(JSON.stringify(data)));
-    setSyncDot(true);
-  }catch(e){toast('저장 실패: '+e.message,'err');setSyncDot(false);}
+  allData[uid]=data;setSyncDot(false);
+  try{await set(ref(db,'users/'+uid),JSON.parse(JSON.stringify(data)));setSyncDot(true);}
+  catch(e){toast('저장 실패: '+e.message,'err');setSyncDot(false);}
 }
 
-// ── INIT: listen all members ──
 async function initFirebase(){
-  document.getElementById('spinner-msg').textContent='Firebase 연결 중...';
   try{
-    // Initialize allData with defaults
     MEMBERS.forEach(m=>{allData[m.id]=emptyData();});
-    // Listen realtime for all members
     MEMBERS.forEach(m=>{
-      const unsub=onValue(ref(db,'users/'+m.id),(snap)=>{
-        if(snap.exists()){
-          const val=snap.val();
-          // merge tasks safely
-          if(val.tasks&&Array.isArray(val.tasks)){allData[m.id]=val;}
-          else{allData[m.id]={...emptyData(),...val};}
-        }
-        // re-render if on login or team tab
-        if(document.getElementById('screen-login').style.display==='flex') renderLogin();
-        if(uid&&activeTab==='team') renderTeam();
-        if(uid===m.id&&activeTab==='checklist') renderChecklist();
-        if(uid===m.id&&activeTab==='kpi') renderKPI();
+      onValue(ref(db,'users/'+m.id),(snap)=>{
+        if(snap.exists()){const val=snap.val();if(val.tasks&&Array.isArray(val.tasks))allData[m.id]=val;else allData[m.id]={...emptyData(),...val};}
+        if(document.getElementById('screen-login').style.display==='flex')renderLogin();
+        if(uid&&activeTab==='team')renderTeam();
+        if(uid===m.id&&activeTab==='checklist')renderChecklist();
+        if(uid===m.id&&activeTab==='kpi')renderKPI();
       });
-      unsubscribers.push(unsub);
     });
     document.getElementById('spinner').classList.add('hide');
     document.getElementById('screen-login').style.display='flex';
     renderLogin();
-  }catch(e){
-    document.getElementById('spinner-msg').textContent='연결 실패: '+e.message;
-  }
+  }catch(e){document.getElementById('spinner-msg').textContent='연결 실패: '+e.message;}
 }
 
-// ── LOGIN ──
 function renderLogin(){
   const c=document.getElementById('member-cards');c.innerHTML='';
   MEMBERS.forEach(m=>{
-    const d=allData[m.id]||emptyData();
-    const done=d.tasks?d.tasks.filter(t=>t.completed).length:0;
-    const total=d.tasks?d.tasks.length:50;
-    const pct=total?Math.round(done/total*100):0;
-    c.innerHTML+=`<button onclick="login('${m.id}')" style="background:#111827;border:1px solid ${m.color}25;border-radius:20px;padding:24px 18px;cursor:pointer;text-align:left;transition:all .25s;position:relative;overflow:hidden;color:white;"
-      onmouseover="this.style.borderColor='${m.color}';this.style.background='#1a2030';" onmouseout="this.style.borderColor='${m.color}25';this.style.background='#111827';">
-      <div style="position:absolute;top:0;right:0;width:80px;height:80px;background:radial-gradient(circle at top right,${m.color}20,transparent);pointer-events:none;"></div>
-      <div style="width:46px;height:46px;border-radius:13px;background:${m.color}20;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:${m.color};margin-bottom:12px;border:1px solid ${m.color}35;">${m.avatar}</div>
-      <div style="font-weight:800;font-size:16px;margin-bottom:3px;">${m.name}</div>
-      <div style="color:#475569;font-size:11px;margin-bottom:12px;">AM 파트</div>
-      ${bar(pct,m.color,4)}
-      <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;"><span style="color:#475569;">업무 달성률</span><span style="color:${m.color};font-weight:700;">${pct}%</span></div>
+    const d=allData[m.id]||emptyData(),tasks=d.tasks||[];
+    const done=tasks.filter(t=>t.completed).length,total=tasks.length,pct=total?Math.round(done/total*100):0;
+    c.innerHTML+=`<button onclick="login('${m.id}')" style="background:#fff;border:1.5px solid ${m.color}30;border-radius:20px;padding:24px 18px;cursor:pointer;text-align:left;transition:all .25s;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);"
+      onmouseover="this.style.borderColor='${m.color}';this.style.boxShadow='0 8px 24px ${m.color}25';this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='${m.color}30';this.style.boxShadow='0 2px 8px rgba(0,0,0,.06)';this.style.transform='translateY(0)';">
+      <div style="position:absolute;top:0;right:0;width:80px;height:80px;background:radial-gradient(circle at top right,${m.color}15,transparent);pointer-events:none;"></div>
+      <div style="width:46px;height:46px;border-radius:13px;background:${m.color}15;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:${m.color};margin-bottom:12px;border:1.5px solid ${m.color}25;">${m.avatar}</div>
+      <div style="font-weight:800;font-size:16px;margin-bottom:3px;color:#0F172A;">${m.name}</div>
+      <div style="color:#94A3B8;font-size:11px;margin-bottom:12px;">AM 파트</div>
+      ${bar(pct,m.color,5)}
+      <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;"><span style="color:#94A3B8;">업무 달성률</span><span style="color:${m.color};font-weight:700;">${pct}%</span></div>
     </button>`;
   });
 }
 
 window.login=function(id){
   uid=id;const me=MEMBERS.find(m=>m.id===id);
-  document.getElementById('user-badge').innerHTML=`<div style="display:flex;align-items:center;gap:8px;padding:6px 14px;background:${me.color}18;border-radius:99px;border:1px solid ${me.color}35;"><div style="width:28px;height:28px;border-radius:8px;background:${me.color}25;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:${me.color};">${me.avatar}</div><span style="font-size:13px;font-weight:800;color:${me.color};">${me.name}</span></div>`;
+  document.getElementById('user-badge').innerHTML=`<div style="display:flex;align-items:center;gap:8px;padding:6px 14px;background:${m.color}12;border-radius:99px;border:1.5px solid ${me.color}25;".replace('m.color',me.color)><div style="width:28px;height:28px;border-radius:8px;background:${me.color}20;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:${me.color};">${me.avatar}</div><span style="font-size:13px;font-weight:800;color:${me.color};">${me.name}</span></div>`;
   document.getElementById('screen-login').style.display='none';
   document.getElementById('screen-app').style.display='block';
   switchTab('checklist');
 };
 window.logout=function(){uid=null;document.getElementById('screen-app').style.display='none';document.getElementById('screen-login').style.display='flex';renderLogin();};
 
-// ── TABS ──
 window.switchTab=function(name){
   activeTab=name;const me=MEMBERS.find(m=>m.id===uid);
-  document.querySelectorAll('.tab-btn').forEach(b=>{const on=b.dataset.tab===name;b.style.color=on?me.color:'#6B7280';b.style.borderBottomColor=on?me.color:'transparent';});
+  document.querySelectorAll('.tab-btn').forEach(b=>{const on=b.dataset.tab===name;b.style.color=on?me.color:'#94A3B8';b.style.borderBottomColor=on?me.color:'transparent';});
   ['checklist','kpi','team'].forEach(t=>document.getElementById('tab-'+t).style.display=t===name?'block':'none');
   if(name==='checklist')renderChecklist();else if(name==='kpi')renderKPI();else renderTeam();
 };
 
-// ── CHECKLIST ──
 function renderChecklist(){
-  const me=MEMBERS.find(m=>m.id===uid),d=D();
-  const tasks=d.tasks||[];
+  const me=MEMBERS.find(m=>m.id===uid),d=D(),tasks=d.tasks||[];
   const done=tasks.filter(t=>t.completed).length,total=tasks.length,pct=total?Math.round(done/total*100):0;
   const filtered=tasks.filter(t=>(phaseF===0||t.phase===phaseF)&&(impF==='all'||t.imp===impF));
   const phaseNames=["","데일리 루틴","온보딩","고객 관리","광고/세일즈","운영 효율화"];
 
   let taskCards='';
   if(!filtered.length){
-    taskCards=`<div style="grid-column:1/-1;text-align:center;padding:48px 0;color:#475569;"><div style="font-size:36px;margin-bottom:8px;">📭</div><p>태스크가 없습니다</p><button onclick="openAddModal()" style="margin-top:12px;padding:8px 18px;border-radius:10px;background:${me.color};color:#fff;font-weight:700;font-size:12px;border:none;cursor:pointer;">+ 추가</button></div>`;
+    taskCards=`<div style="grid-column:1/-1;text-align:center;padding:48px 0;color:#94A3B8;"><div style="font-size:36px;margin-bottom:8px;">📭</div><p>태스크가 없습니다</p><button onclick="openAddModal()" style="margin-top:12px;padding:8px 18px;border-radius:10px;background:${me.color};color:#fff;font-weight:700;font-size:12px;border:none;cursor:pointer;">+ 추가</button></div>`;
   } else {
     filtered.forEach(task=>{
       const s=IMP_S[task.imp]||IMP_S['하'];
-      taskCards+=`<div style="background:${task.completed?'#0D1117':'#1a2030'};border:1px solid ${task.completed?'#21262D':me.color+'30'};border-radius:12px;padding:14px;transition:all .2s;opacity:${task.completed?.7:1};">
+      taskCards+=`<div style="background:${task.completed?'#F8FAFC':'#fff'};border:1px solid ${task.completed?'#E2E8F0':me.color+'30'};border-radius:12px;padding:14px;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.04);">
         <div style="display:flex;gap:10px;">
-          <div onclick="toggleTask(${task.id})" style="width:20px;height:20px;border-radius:4px;border:2px solid ${task.completed?me.color:'#374151'};background:${task.completed?me.color:'transparent'};display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;margin-top:2px;transition:all .2s;">${task.completed?'<span style="color:#fff;font-size:12px;font-weight:900;">✓</span>':''}</div>
+          <div onclick="toggleTask(${task.id})" style="width:20px;height:20px;border-radius:4px;border:2px solid ${task.completed?me.color:'#CBD5E1'};background:${task.completed?me.color:'transparent'};display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;margin-top:2px;transition:all .2s;">${task.completed?'<span style="color:#fff;font-size:12px;font-weight:900;">✓</span>':''}</div>
           <div style="flex:1;min-width:0;">
             <div style="display:flex;justify-content:space-between;margin-bottom:6px;gap:4px;">
               <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;background:${s.bg};color:${s.color};border:1px solid ${s.border};flex-shrink:0;">${task.imp==='상'?'🔥':task.imp==='중'?'⭐':'✨'} ${task.imp}</span>
               <div style="display:flex;gap:2px;">
-                <button onclick="openEditModal(${task.id})" style="width:22px;height:22px;border-radius:5px;border:none;background:transparent;cursor:pointer;font-size:12px;color:#64748B;">✏️</button>
-                <button onclick="deleteTask(${task.id})" style="width:22px;height:22px;border-radius:5px;border:none;background:transparent;cursor:pointer;font-size:12px;color:#64748B;">🗑️</button>
+                <button onclick="openEditModal(${task.id})" style="width:22px;height:22px;border-radius:5px;border:none;background:transparent;cursor:pointer;font-size:12px;color:#94A3B8;">✏️</button>
+                <button onclick="deleteTask(${task.id})" style="width:22px;height:22px;border-radius:5px;border:none;background:transparent;cursor:pointer;font-size:12px;color:#94A3B8;">🗑️</button>
               </div>
             </div>
-            <p style="font-weight:700;font-size:12px;margin:0;color:${task.completed?'#475569':'#E2E8F0'};text-decoration:${task.completed?'line-through':'none'};line-height:1.4;">${task.title}</p>
-            <p style="font-size:11px;color:#475569;margin:4px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${task.content||'—'}</p>
-            <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:10px;"><span style="color:${me.color}cc;font-weight:600;">P${task.phase}</span><span style="color:#475569;">📅 ${task.deadline}</span></div>
+            <p style="font-weight:700;font-size:12px;margin:0;color:${task.completed?'#94A3B8':'#1E293B'};text-decoration:${task.completed?'line-through':'none'};line-height:1.4;">${task.title}</p>
+            <p style="font-size:11px;color:#94A3B8;margin:4px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${task.content||'—'}</p>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:10px;"><span style="color:${me.color};font-weight:700;background:${me.color}12;padding:1px 6px;border-radius:4px;">P${task.phase}</span><span style="color:#94A3B8;">📅 ${task.deadline}</span></div>
           </div>
         </div>
       </div>`;
@@ -313,34 +283,34 @@ function renderChecklist(){
   }
 
   let phaseBars='';
-  [1,2,3,4,5].forEach(p=>{const pt=tasks.filter(t=>t.phase===p),pd=pt.filter(t=>t.completed).length,pp=pt.length?Math.round(pd/pt.length*100):0;phaseBars+=`<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:#94A3B8;">${p}. ${phaseNames[p]}</span><span style="color:${me.color};font-weight:700;">${pd}/${pt.length}</span></div>${bar(pp,me.color,5)}</div>`;});
+  [1,2,3,4,5].forEach(p=>{const pt=tasks.filter(t=>t.phase===p),pd=pt.filter(t=>t.completed).length,pp=pt.length?Math.round(pd/pt.length*100):0;phaseBars+=`<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span style="color:#64748B;">${p}. ${phaseNames[p]}</span><span style="color:${me.color};font-weight:700;">${pd}/${pt.length}</span></div>${bar(pp,me.color,5)}</div>`;});
 
   document.getElementById('tab-checklist').innerHTML=`
   <div style="display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start;">
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div class="card">
         <p style="font-size:12px;font-weight:700;color:#64748B;margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase;">내 진행 현황</p>
-        <div style="position:relative;display:flex;justify-content:center;align-items:center;margin-bottom:16px;">${ring(pct,me.color,120)}<div style="position:absolute;text-align:center;"><div style="font-size:26px;font-weight:900;color:${me.color};line-height:1;">${pct}%</div><div style="font-size:10px;color:#475569;">달성률</div></div></div>
+        <div style="position:relative;display:flex;justify-content:center;align-items:center;margin-bottom:16px;">${ring(pct,me.color,120)}<div style="position:absolute;text-align:center;"><div style="font-size:26px;font-weight:900;color:${me.color};line-height:1;">${pct}%</div><div style="font-size:10px;color:#94A3B8;">달성률</div></div></div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;">
-          <div style="background:#0D1117;border-radius:10px;padding:10px 4px;border:1px solid #21262D;"><div style="font-size:20px;font-weight:900;color:${me.color};">${done}</div><div style="font-size:10px;color:#475569;">완료</div></div>
-          <div style="background:#0D1117;border-radius:10px;padding:10px 4px;border:1px solid #21262D;"><div style="font-size:20px;font-weight:900;color:#94A3B8;">${total-done}</div><div style="font-size:10px;color:#475569;">대기</div></div>
-          <div style="background:#0D1117;border-radius:10px;padding:10px 4px;border:1px solid #21262D;"><div style="font-size:20px;font-weight:900;color:#8B5CF6;">${total}</div><div style="font-size:10px;color:#475569;">전체</div></div>
+          <div style="background:#F0FDF4;border-radius:10px;padding:10px 4px;border:1px solid #BBF7D0;"><div style="font-size:20px;font-weight:900;color:#16A34A;">${done}</div><div style="font-size:10px;color:#64748B;">완료</div></div>
+          <div style="background:#F8FAFC;border-radius:10px;padding:10px 4px;border:1px solid #E2E8F0;"><div style="font-size:20px;font-weight:900;color:#64748B;">${total-done}</div><div style="font-size:10px;color:#94A3B8;">대기</div></div>
+          <div style="background:#EFF6FF;border-radius:10px;padding:10px 4px;border:1px solid #BFDBFE;"><div style="font-size:20px;font-weight:900;color:#2563EB;">${total}</div><div style="font-size:10px;color:#64748B;">전체</div></div>
         </div>
       </div>
       <div class="card"><p style="font-size:12px;font-weight:700;color:#64748B;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em;">페이즈별 현황</p>${phaseBars}</div>
-      <div style="background:#1C1400;border-radius:16px;border:1px solid #78350F40;padding:16px;"><p style="font-weight:700;color:#FCD34D;font-size:13px;margin-bottom:6px;">💡 골든 타임</p><p style="font-size:12px;color:#D97706;line-height:1.7;">영업일 기준 <strong style="color:#FCD34D;">17:30 이전</strong> 신청건은 당일 등록 가능합니다.</p></div>
+      <div style="background:#FFFBEB;border-radius:16px;border:1px solid #FDE68A;padding:16px;"><p style="font-weight:700;color:#D97706;font-size:13px;margin-bottom:6px;">💡 골든 타임</p><p style="font-size:12px;color:#92400E;line-height:1.7;">영업일 기준 <strong style="color:#D97706;">17:30 이전</strong> 신청건은 당일 등록 가능합니다.</p></div>
     </div>
     <div class="card" style="min-height:600px;display:flex;flex-direction:column;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-        <h3 style="font-weight:800;font-size:15px;color:#F1F5F9;">✅ 업무 체크리스트</h3>
+        <h3 style="font-weight:800;font-size:15px;color:#0F172A;">✅ 업무 체크리스트</h3>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button onclick="openAddModal()" style="padding:6px 14px;border-radius:10px;background:${me.color};color:#fff;font-weight:700;font-size:12px;border:none;cursor:pointer;">+ 추가</button>
-          ${['all','상','중','하'].map(i=>`<button onclick="setImpF('${i}')" style="padding:5px 12px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid ${impF===i?me.color:'#21262D'};background:${impF===i?me.color+'20':'transparent'};color:${impF===i?me.color:'#64748B'};">${i==='all'?'전체':i==='상'?'🔥 상':i==='중'?'⭐ 중':'✨ 하'}</button>`).join('')}
-          <button onclick="resetChecks()" style="padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;border:1px solid #7f1d1d40;background:#450a0a;color:#FCA5A5;cursor:pointer;">🔄</button>
+          ${['all','상','중','하'].map(i=>`<button onclick="setImpF('${i}')" style="padding:5px 12px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid ${impF===i?me.color:'#E2E8F0'};background:${impF===i?me.color+'15':'#F8FAFC'};color:${impF===i?me.color:'#64748B'};">${i==='all'?'전체':i==='상'?'🔥 상':i==='중'?'⭐ 중':'✨ 하'}</button>`).join('')}
+          <button onclick="resetChecks()" style="padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;border:1px solid #FECACA;background:#FEF2F2;color:#DC2626;cursor:pointer;">🔄 초기화</button>
         </div>
       </div>
-      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #21262D;">
-        ${[{v:0,l:'전체'},{v:1,l:'①루틴'},{v:2,l:'②온보딩'},{v:3,l:'③고객'},{v:4,l:'④광고'},{v:5,l:'⑤운영'}].map(({v,l})=>`<button onclick="setPhaseF(${v})" style="padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;border:none;white-space:nowrap;cursor:pointer;background:${phaseF===v?me.color:'#0D1117'};color:${phaseF===v?'#fff':'#64748B'};">${l}</button>`).join('')}
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #F1F5F9;">
+        ${[{v:0,l:'전체'},{v:1,l:'①루틴'},{v:2,l:'②온보딩'},{v:3,l:'③고객'},{v:4,l:'④광고'},{v:5,l:'⑤운영'}].map(({v,l})=>`<button onclick="setPhaseF(${v})" style="padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;border:none;white-space:nowrap;cursor:pointer;background:${phaseF===v?me.color:'#F1F5F9'};color:${phaseF===v?'#fff':'#64748B'};">${l}</button>`).join('')}
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;overflow-y:auto;flex:1;max-height:520px;padding-right:4px;">${taskCards}</div>
     </div>
@@ -352,21 +322,17 @@ window.setImpF=v=>{impF=v;renderChecklist();};
 window.toggleTask=async id=>{const d=D();d.tasks=d.tasks.map(t=>t.id===id?{...t,completed:!t.completed}:t);await saveD(d);};
 window.deleteTask=async id=>{if(!confirm('삭제할까요?'))return;const d=D();d.tasks=d.tasks.filter(t=>t.id!==id);await saveD(d);};
 window.resetChecks=async()=>{if(!confirm('체크를 모두 초기화할까요?'))return;const d=D();d.tasks=d.tasks.map(t=>({...t,completed:false}));await saveD(d);};
-
 window.openAddModal=()=>{
   editTaskId=null;const me=MEMBERS.find(m=>m.id===uid);
-  document.getElementById('modal-title').textContent='태스크 추가';
-  document.getElementById('modal-save-btn').style.background=me.color;
+  document.getElementById('modal-title').textContent='태스크 추가';document.getElementById('modal-save-btn').style.background=me.color;
   ['f-title','f-content','f-deadline'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('f-phase').value=phaseF||1;document.getElementById('f-imp').value='중';
-  document.getElementById('modal-overlay').classList.add('open');
-  setTimeout(()=>document.getElementById('f-title').focus(),50);
+  document.getElementById('modal-overlay').classList.add('open');setTimeout(()=>document.getElementById('f-title').focus(),50);
 };
 window.openEditModal=id=>{
   const task=D().tasks.find(t=>t.id===id);if(!task)return;
   editTaskId=id;const me=MEMBERS.find(m=>m.id===uid);
-  document.getElementById('modal-title').textContent='태스크 수정';
-  document.getElementById('modal-save-btn').style.background=me.color;
+  document.getElementById('modal-title').textContent='태스크 수정';document.getElementById('modal-save-btn').style.background=me.color;
   document.getElementById('f-title').value=task.title;document.getElementById('f-content').value=task.content;
   document.getElementById('f-phase').value=task.phase;document.getElementById('f-imp').value=task.imp;document.getElementById('f-deadline').value=task.deadline;
   document.getElementById('modal-overlay').classList.add('open');
@@ -382,7 +348,6 @@ window.submitTask=async()=>{
   await saveD(d);window.closeModal();toast('저장 완료 ✅');
 };
 
-// ── KPI ──
 function renderKPI(){
   const me=MEMBERS.find(m=>m.id===uid),d=D();
   const kp=d.kpi?.[period]||{goals:emptyGoals(),actuals:{}};
@@ -392,60 +357,58 @@ function renderKPI(){
   let kpiCards='';
   METRICS.forEach(m=>{
     const g=goals[m.key]||0,a=actual[m.key]||0,p=g>0?Math.min(Math.round(a/g*100),999):0,diff=a-g,ok=diff>=0;
-    kpiCards+=`<div style="background:#161B22;border-radius:16px;border:1px solid ${me.color}20;padding:20px;position:relative;overflow:hidden;">
+    kpiCards+=`<div style="background:#fff;border-radius:16px;border:1px solid ${me.color}20;padding:20px;position:relative;overflow:hidden;box-shadow:0 2px 8px ${me.color}10;">
       <div style="position:absolute;top:0;right:0;width:80px;height:80px;background:radial-gradient(circle at top right,${me.color}12,transparent);pointer-events:none;"></div>
       <div style="font-size:24px;margin-bottom:8px;">${m.icon}</div>
       <div style="font-size:11px;color:#64748B;font-weight:600;margin-bottom:4px;">${m.label}</div>
-      <div style="font-size:30px;font-weight:900;color:${me.color};line-height:1;">${a.toLocaleString()}<span style="font-size:13px;color:#475569;margin-left:4px;">${m.unit}</span></div>
-      <div style="margin-top:8px;"><span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:${g===0?'#21262D':ok?'#065F4625':'#450a0a'};color:${g===0?'#64748B':ok?'#34D399':'#FCA5A5'};">${g===0?'목표 미설정':(ok?'+':'')+diff.toLocaleString()+m.unit}</span></div>
-      <div style="margin-top:14px;"><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:5px;"><span>달성률</span><span style="font-weight:700;color:${p>=100?'#34D399':p>=70?'#FCD34D':'#F87171'};">${p}%</span></div>${bar(p,me.color,7)}<div style="font-size:10px;color:#374151;margin-top:4px;">목표 ${g.toLocaleString()}${m.unit}</div></div>
+      <div style="font-size:30px;font-weight:900;color:${me.color};line-height:1;">${a.toLocaleString()}<span style="font-size:13px;color:#94A3B8;margin-left:4px;">${m.unit}</span></div>
+      <div style="margin-top:8px;"><span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:${g===0?'#F1F5F9':ok?'#ECFDF5':'#FEF2F2'};color:${g===0?'#64748B':ok?'#16A34A':'#DC2626'};border:1px solid ${g===0?'#E2E8F0':ok?'#BBF7D0':'#FECACA'};">${g===0?'목표 미설정':(ok?'+':'')+diff.toLocaleString()+m.unit}</span></div>
+      <div style="margin-top:14px;"><div style="display:flex;justify-content:space-between;font-size:11px;color:#94A3B8;margin-bottom:5px;"><span>달성률</span><span style="font-weight:700;color:${p>=100?'#10B981':p>=70?'#F59E0B':'#EF4444'};">${p}%</span></div>${bar(p,me.color,7)}<div style="font-size:10px;color:#94A3B8;margin-top:4px;">목표 ${g.toLocaleString()}${m.unit}</div></div>
     </div>`;
   });
 
   let goalInputs='',actInputs='';
   METRICS.forEach(m=>{
-    goalInputs+=`<div><label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:5px;text-transform:uppercase;">${m.icon} ${m.label} (${m.unit})</label><input type="number" min="0" id="goal-${m.key}" class="inp" value="${goals[m.key]||0}" style="font-family:'DM Mono',monospace;" onfocus="this.style.borderColor='${me.color}'" onblur="this.style.borderColor='#21262D'"></div>`;
-    actInputs+=`<div><label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:5px;text-transform:uppercase;">${m.icon} ${m.label} (${m.unit})</label><input type="number" min="0" id="act-${m.key}" class="inp" value="${actual[m.key]||0}" style="font-family:'DM Mono',monospace;" onfocus="this.style.borderColor='#10B981'" onblur="this.style.borderColor='#21262D'"></div>`;
+    goalInputs+=`<div><label style="display:block;font-size:11px;font-weight:700;color:#64748B;margin-bottom:5px;text-transform:uppercase;">${m.icon} ${m.label} (${m.unit})</label><input type="number" min="0" id="goal-${m.key}" class="inp" value="${goals[m.key]||0}" style="font-family:'DM Mono',monospace;"></div>`;
+    actInputs+=`<div><label style="display:block;font-size:11px;font-weight:700;color:#64748B;margin-bottom:5px;text-transform:uppercase;">${m.icon} ${m.label} (${m.unit})</label><input type="number" min="0" id="act-${m.key}" class="inp" value="${actual[m.key]||0}" style="font-family:'DM Mono',monospace;"></div>`;
   });
 
   let achieveBars='';
-  METRICS.forEach(m=>{const g=goals[m.key]||0,a=actual[m.key]||0,p=g>0?Math.min(Math.round(a/g*100),100):0,c=p>=100?'#34D399':p>=70?'#FCD34D':'#F87171';
-    achieveBars+=`<div style="margin-bottom:18px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:20px;">${m.icon}</span><span style="font-weight:700;font-size:14px;color:#E2E8F0;">${m.label}</span></div><div><span style="font-weight:900;font-size:18px;color:${c};font-family:'DM Mono',monospace;">${p}%</span><span style="font-size:12px;color:#475569;margin-left:10px;">${a.toLocaleString()} / ${g.toLocaleString()} ${m.unit}</span></div></div>${bar(p,null,8)}</div>`;
+  METRICS.forEach(m=>{const g=goals[m.key]||0,a=actual[m.key]||0,p=g>0?Math.min(Math.round(a/g*100),100):0,c=p>=100?'#10B981':p>=70?'#F59E0B':'#EF4444';
+    achieveBars+=`<div style="margin-bottom:18px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:20px;">${m.icon}</span><span style="font-weight:700;font-size:14px;color:#1E293B;">${m.label}</span></div><div><span style="font-weight:900;font-size:18px;color:${c};font-family:'DM Mono',monospace;">${p}%</span><span style="font-size:12px;color:#94A3B8;margin-left:10px;">${a.toLocaleString()} / ${g.toLocaleString()} ${m.unit}</span></div></div>${bar(p,null,8)}</div>`;
   });
 
   let histRows='';
   const actuals=kp.actuals||{},hkeys=Object.keys(actuals).sort().reverse().slice(0,10);
-  if(!hkeys.length){histRows=`<tr><td colspan="6" style="text-align:center;padding:32px;color:#475569;font-size:13px;">아직 기록된 실적이 없습니다.</td></tr>`;}
-  else{hkeys.forEach(k=>{const a=actuals[k],valids=METRICS.filter(m=>goals[m.key]>0),avg=valids.length?Math.round(valids.reduce((s,m)=>s+Math.min((a[m.key]||0)/goals[m.key]*100,100),0)/valids.length):null,ac=avg>=100?'#34D399':avg>=70?'#FCD34D':'#F87171';
-    histRows+=`<tr style="border-bottom:1px solid #21262D20;"><td style="padding:10px;font-family:monospace;color:#64748B;font-size:12px;">${k}</td>${METRICS.map(m=>`<td style="text-align:right;padding:10px;font-weight:700;color:#E2E8F0;font-size:12px;">${(a[m.key]||0).toLocaleString()}${m.unit}</td>`).join('')}<td style="text-align:right;padding:10px;">${avg!=null?`<span style="font-weight:900;color:${ac};font-family:monospace;font-size:12px;">${avg}%</span>`:'—'}</td></tr>`;
+  if(!hkeys.length){histRows=`<tr><td colspan="6" style="text-align:center;padding:32px;color:#94A3B8;font-size:13px;">아직 기록된 실적이 없습니다.</td></tr>`;}
+  else{hkeys.forEach(k=>{const a=actuals[k],valids=METRICS.filter(m=>goals[m.key]>0),avg=valids.length?Math.round(valids.reduce((s,m)=>s+Math.min((a[m.key]||0)/goals[m.key]*100,100),0)/valids.length):null,ac=avg>=100?'#10B981':avg>=70?'#F59E0B':'#EF4444';
+    histRows+=`<tr style="border-bottom:1px solid #F1F5F9;"><td style="padding:10px;font-family:monospace;color:#64748B;font-size:12px;">${k}</td>${METRICS.map(m=>`<td style="text-align:right;padding:10px;font-weight:700;color:#1E293B;font-size:12px;">${(a[m.key]||0).toLocaleString()}${m.unit}</td>`).join('')}<td style="text-align:right;padding:10px;">${avg!=null?`<span style="font-weight:900;color:${ac};font-family:monospace;font-size:12px;">${avg}%</span>`:'—'}</td></tr>`;
   });}
 
   document.getElementById('tab-kpi').innerHTML=`
   <div style="display:flex;flex-direction:column;gap:20px;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <h2 style="font-weight:900;font-size:20px;margin:0;"><span style="color:${me.color};">${me.name}</span>의 영업 성과</h2>
-      <div style="display:flex;gap:8px;">${['daily','weekly','monthly'].map(p=>`<button onclick="setPeriod('${p}')" style="padding:7px 18px;border-radius:99px;border:1.5px solid ${period===p?me.color:'#21262D'};background:${period===p?me.color+'20':'transparent'};color:${period===p?me.color:'#64748B'};font-weight:700;font-size:13px;cursor:pointer;">${p==='daily'?'데일리':p==='weekly'?'주별':'월별'}</button>`).join('')}</div>
+      <h2 style="font-weight:900;font-size:20px;margin:0;color:#0F172A;"><span style="color:${me.color};">${me.name}</span>의 영업 성과</h2>
+      <div style="display:flex;gap:8px;">${['daily','weekly','monthly'].map(p=>`<button onclick="setPeriod('${p}')" style="padding:7px 18px;border-radius:99px;border:1.5px solid ${period===p?me.color:'#E2E8F0'};background:${period===p?me.color:'#fff'};color:${period===p?'#fff':'#64748B'};font-weight:700;font-size:13px;cursor:pointer;box-shadow:${period===p?'0 2px 8px '+me.color+'40':'none'};">${p==='daily'?'데일리':p==='weekly'?'주별':'월별'}</button>`).join('')}</div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">${kpiCards}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><h3 style="font-weight:700;font-size:15px;margin:0;">🎯 목표 설정</h3><span style="font-size:11px;font-weight:700;padding:3px 10px;background:${me.color}18;color:${me.color};border-radius:99px;">${periodLabel}</span></div><div style="display:flex;flex-direction:column;gap:13px;">${goalInputs}</div><button onclick="saveGoals()" style="width:100%;padding:11px;border-radius:12px;background:${me.color};color:#fff;font-weight:700;font-size:14px;border:none;cursor:pointer;margin-top:16px;">목표 저장</button></div>
-      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><h3 style="font-weight:700;font-size:15px;margin:0;">✏️ 실적 입력</h3><span style="font-size:11px;color:#475569;font-family:monospace;">${pk}</span></div><div style="display:flex;flex-direction:column;gap:13px;">${actInputs}</div><button onclick="saveActuals()" style="width:100%;padding:11px;border-radius:12px;background:#059669;color:#fff;font-weight:700;font-size:14px;border:none;cursor:pointer;margin-top:16px;">실적 저장</button></div>
+      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><h3 style="font-weight:700;font-size:15px;margin:0;color:#0F172A;">🎯 목표 설정</h3><span style="font-size:11px;font-weight:700;padding:3px 10px;background:${me.color}15;color:${me.color};border-radius:99px;">${periodLabel}</span></div><div style="display:flex;flex-direction:column;gap:13px;">${goalInputs}</div><button onclick="saveGoals()" style="width:100%;padding:11px;border-radius:12px;background:${me.color};color:#fff;font-weight:700;font-size:14px;border:none;cursor:pointer;margin-top:16px;">목표 저장</button></div>
+      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><h3 style="font-weight:700;font-size:15px;margin:0;color:#0F172A;">✏️ 실적 입력</h3><span style="font-size:11px;color:#64748B;font-family:monospace;background:#F1F5F9;padding:3px 8px;border-radius:6px;">${pk}</span></div><div style="display:flex;flex-direction:column;gap:13px;">${actInputs}</div><button onclick="saveActuals()" style="width:100%;padding:11px;border-radius:12px;background:#10B981;color:#fff;font-weight:700;font-size:14px;border:none;cursor:pointer;margin-top:16px;">실적 저장</button></div>
     </div>
-    <div class="card"><h3 style="font-weight:700;font-size:15px;margin-bottom:20px;">📈 목표 달성률 상세</h3>${achieveBars}</div>
-    <div class="card" style="overflow-x:auto;"><h3 style="font-weight:700;font-size:15px;margin-bottom:16px;">🗂️ 실적 기록</h3>
+    <div class="card"><h3 style="font-weight:700;font-size:15px;margin-bottom:20px;color:#0F172A;">📈 목표 달성률 상세</h3>${achieveBars}</div>
+    <div class="card" style="overflow-x:auto;"><h3 style="font-weight:700;font-size:15px;margin-bottom:16px;color:#0F172A;">🗂️ 실적 기록</h3>
       <table style="width:100%;font-size:12px;border-collapse:collapse;min-width:500px;">
-        <thead><tr style="border-bottom:1px solid #21262D;"><th style="text-align:left;padding:8px 10px;color:#475569;font-weight:600;">기간</th>${METRICS.map(m=>`<th style="text-align:right;padding:8px 10px;color:#475569;font-weight:600;white-space:nowrap;">${m.icon} ${m.label}</th>`).join('')}<th style="text-align:right;padding:8px 10px;color:#475569;font-weight:600;">달성률</th></tr></thead>
+        <thead><tr style="border-bottom:2px solid #F1F5F9;background:#F8FAFC;"><th style="text-align:left;padding:10px;color:#64748B;font-weight:600;">기간</th>${METRICS.map(m=>`<th style="text-align:right;padding:10px;color:#64748B;font-weight:600;white-space:nowrap;">${m.icon} ${m.label}</th>`).join('')}<th style="text-align:right;padding:10px;color:#64748B;font-weight:600;">달성률</th></tr></thead>
         <tbody>${histRows}</tbody>
       </table>
     </div>
   </div>`;
 }
-
 window.setPeriod=p=>{period=p;renderKPI();};
 window.saveGoals=async()=>{const d=D();METRICS.forEach(m=>{d.kpi[period].goals[m.key]=parseFloat(document.getElementById('goal-'+m.key).value)||0;});await saveD(d);toast('목표 저장 완료 🎯');renderKPI();};
 window.saveActuals=async()=>{const pk=getPK(period),d=D();if(!d.kpi[period].actuals)d.kpi[period].actuals={};if(!d.kpi[period].actuals[pk])d.kpi[period].actuals[pk]=emptyGoals();METRICS.forEach(m=>{d.kpi[period].actuals[pk][m.key]=parseFloat(document.getElementById('act-'+m.key).value)||0;});await saveD(d);toast('실적 저장 완료 ✅');renderKPI();};
 
-// ── TEAM ──
 function renderTeam(){
   const pk=getPK(period);
   let memberCards='';
@@ -457,15 +420,14 @@ function renderTeam(){
     const isMe=m.id===uid;
     let metricRows='';
     METRICS.forEach(mt=>{const a=act[mt.key]||0,gl=g[mt.key]||0,p=gl>0?Math.min(Math.round(a/gl*100),100):null;
-      metricRows+=`<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:5px 0;border-top:1px solid #21262D30;"><span style="color:#64748B;">${mt.icon} ${mt.label}</span><div style="display:flex;align-items:center;gap:6px;"><span style="font-weight:700;color:#E2E8F0;">${a.toLocaleString()}${mt.unit}</span>${p!=null?`<span style="font-size:10px;font-weight:700;color:${p>=100?'#34D399':p>=70?'#FCD34D':'#F87171'};font-family:monospace;">(${p}%)</span>`:''}${gl>0?`<span style="color:#374151;font-size:10px;">/${gl}${mt.unit}</span>`:''}</div></div>`;
+      metricRows+=`<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:6px 0;border-top:1px solid #F1F5F9;"><span style="color:#64748B;">${mt.icon} ${mt.label}</span><div style="display:flex;align-items:center;gap:6px;"><span style="font-weight:700;color:#1E293B;">${a.toLocaleString()}${mt.unit}</span>${p!=null?`<span style="font-size:10px;font-weight:700;color:${p>=100?'#10B981':p>=70?'#F59E0B':'#EF4444'};background:${p>=100?'#ECFDF5':p>=70?'#FFFBEB':'#FEF2F2'};padding:1px 5px;border-radius:4px;">${p}%</span>`:''}${gl>0?`<span style="color:#CBD5E1;font-size:10px;">/${gl}${mt.unit}</span>`:''}</div></div>`;
     });
-    memberCards+=`<div onclick="login('${m.id}');switchTab('checklist');" style="background:#161B22;border-radius:20px;border:1.5px solid ${isMe?m.color:'#21262D'};padding:22px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;"
-      onmouseover="this.style.borderColor='${m.color}';this.style.background='#1a2030';" onmouseout="this.style.borderColor='${isMe?m.color:'#21262D'}';this.style.background='#161B22';">
-      <div style="position:absolute;top:0;right:0;width:100px;height:100px;background:radial-gradient(circle at top right,${m.color}15,transparent);pointer-events:none;"></div>
+    memberCards+=`<div onclick="login('${m.id}');switchTab('checklist');" style="background:#fff;border-radius:20px;border:1.5px solid ${isMe?m.color:'#E2E8F0'};padding:22px;cursor:pointer;transition:all .25s;box-shadow:${isMe?'0 4px 16px '+m.color+'25':'0 1px 4px rgba(0,0,0,.06)'};"
+      onmouseover="this.style.borderColor='${m.color}';this.style.boxShadow='0 8px 24px ${m.color}20';this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='${isMe?m.color:'#E2E8F0'}';this.style.boxShadow='${isMe?'0 4px 16px '+m.color+'25':'0 1px 4px rgba(0,0,0,.06)'}';this.style.transform='translateY(0)';">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
-        <div style="width:44px;height:44px;border-radius:12px;background:${m.color}20;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:${m.color};border:1px solid ${m.color}40;">${m.avatar}</div>
-        <div style="flex:1;"><div style="font-weight:800;font-size:16px;color:#F1F5F9;">${m.name}</div><div style="font-size:11px;color:${isMe?m.color:'#475569'};font-weight:600;">${isMe?'● 현재 접속 중':'AM 파트'}</div></div>
-        ${avgKpi!=null?`<div style="text-align:center;"><div style="font-size:20px;font-weight:900;color:${avgKpi>=100?'#34D399':avgKpi>=70?'#FCD34D':'#F87171'};font-family:monospace;">${avgKpi}%</div><div style="font-size:9px;color:#475569;">KPI달성</div></div>`:''}
+        <div style="width:44px;height:44px;border-radius:12px;background:${m.color}15;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:${m.color};border:1.5px solid ${m.color}25;">${m.avatar}</div>
+        <div style="flex:1;"><div style="font-weight:800;font-size:16px;color:#0F172A;">${m.name}</div><div style="font-size:11px;color:${isMe?m.color:'#94A3B8'};font-weight:600;">${isMe?'● 현재 접속 중':'AM 파트'}</div></div>
+        ${avgKpi!=null?`<div style="text-align:center;background:${avgKpi>=100?'#ECFDF5':avgKpi>=70?'#FFFBEB':'#FEF2F2'};padding:6px 10px;border-radius:10px;"><div style="font-size:18px;font-weight:900;color:${avgKpi>=100?'#10B981':avgKpi>=70?'#F59E0B':'#EF4444'};font-family:monospace;">${avgKpi}%</div><div style="font-size:9px;color:#64748B;">KPI달성</div></div>`:''}
       </div>
       <div style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:#64748B;">업무 달성률</span><span style="color:${m.color};font-weight:700;">${tp}% (${td}/${tt})</span></div>${bar(tp,m.color,5)}</div>
       ${metricRows}
@@ -475,21 +437,21 @@ function renderTeam(){
   let tableRows='';
   METRICS.forEach(mt=>{
     const vals=MEMBERS.map(m=>(allData[m.id]?.kpi?.[period]?.actuals?.[pk]?.[mt.key])||0),maxVal=Math.max(...vals);
-    tableRows+=`<tr style="border-bottom:1px solid #21262D20;"><td style="padding:10px;font-weight:600;color:#94A3B8;">${mt.icon} ${mt.label}</td>${MEMBERS.map((m,i)=>{const a=vals[i],gl=(allData[m.id]?.kpi?.[period]?.goals?.[mt.key])||0,p=gl>0?Math.min(Math.round(a/gl*100),999):null,isTop=a===maxVal&&a>0;return `<td style="text-align:right;padding:10px;"><span style="font-weight:800;color:${isTop?m.color:'#E2E8F0'};font-size:12px;">${a.toLocaleString()}${mt.unit}</span>${isTop?'<span style="font-size:10px;margin-left:3px;">👑</span>':''}${p!=null?`<span style="font-size:10px;margin-left:5px;color:${p>=100?'#34D399':p>=70?'#FCD34D':'#F87171'};font-weight:700;font-family:monospace;">(${p}%)</span>`:''}</td>`;}).join('')}</tr>`;
+    tableRows+=`<tr style="border-bottom:1px solid #F1F5F9;"><td style="padding:10px;font-weight:600;color:#64748B;">${mt.icon} ${mt.label}</td>${MEMBERS.map((m,i)=>{const a=vals[i],gl=(allData[m.id]?.kpi?.[period]?.goals?.[mt.key])||0,p=gl>0?Math.min(Math.round(a/gl*100),999):null,isTop=a===maxVal&&a>0;return `<td style="text-align:right;padding:10px;"><span style="font-weight:800;color:${isTop?m.color:'#1E293B'};font-size:12px;${isTop?'background:'+m.color+'12;padding:2px 6px;border-radius:4px;':''}">${a.toLocaleString()}${mt.unit}</span>${isTop?'<span style="font-size:10px;margin-left:3px;">👑</span>':''}${p!=null?`<span style="font-size:10px;margin-left:5px;color:${p>=100?'#10B981':p>=70?'#F59E0B':'#EF4444'};font-weight:700;font-family:monospace;">(${p}%)</span>`:''}</td>`;}).join('')}</tr>`;
   });
-  tableRows+=`<tr style="border-top:2px solid #21262D;"><td style="padding:10px;font-weight:600;color:#94A3B8;">✅ 업무 달성률</td>${MEMBERS.map(m=>{const tasks=(allData[m.id]?.tasks)||[];const td2=tasks.filter(t=>t.completed).length,tt2=tasks.length||50,tp2=tt2?Math.round(td2/tt2*100):0;return `<td style="text-align:right;padding:10px;"><span style="font-weight:900;color:${m.color};font-family:monospace;font-size:12px;">${tp2}%</span><span style="color:#475569;font-size:10px;margin-left:4px;">(${td2}/${tt2})</span></td>`;}).join('')}</tr>`;
+  tableRows+=`<tr style="border-top:2px solid #E2E8F0;background:#F8FAFC;"><td style="padding:10px;font-weight:600;color:#64748B;">✅ 업무 달성률</td>${MEMBERS.map(m=>{const tasks=(allData[m.id]?.tasks)||[];const td2=tasks.filter(t=>t.completed).length,tt2=tasks.length||50,tp2=tt2?Math.round(td2/tt2*100):0;return `<td style="text-align:right;padding:10px;"><span style="font-weight:900;color:${m.color};font-family:monospace;font-size:12px;">${tp2}%</span><span style="color:#94A3B8;font-size:10px;margin-left:4px;">(${td2}/${tt2})</span></td>`;}).join('')}</tr>`;
 
   document.getElementById('tab-team').innerHTML=`
   <div style="display:flex;flex-direction:column;gap:20px;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <h2 style="font-weight:900;font-size:20px;margin:0;">👥 팀 전체 현황 <span style="font-size:12px;color:#34D399;font-weight:600;">🔴 실시간</span></h2>
-      <div style="display:flex;gap:8px;">${['daily','weekly','monthly'].map(p=>`<button onclick="setTeamPeriod('${p}')" style="padding:7px 18px;border-radius:99px;border:1.5px solid ${period===p?'#8B5CF6':'#21262D'};background:${period===p?'#8B5CF620':'transparent'};color:${period===p?'#A78BFA':'#64748B'};font-weight:700;font-size:13px;cursor:pointer;">${p==='daily'?'데일리':p==='weekly'?'주별':'월별'}</button>`).join('')}</div>
+      <h2 style="font-weight:900;font-size:20px;margin:0;color:#0F172A;">👥 팀 전체 현황 <span style="font-size:12px;color:#10B981;font-weight:600;background:#ECFDF5;padding:3px 8px;border-radius:99px;border:1px solid #BBF7D0;">🔴 실시간</span></h2>
+      <div style="display:flex;gap:8px;">${['daily','weekly','monthly'].map(p=>`<button onclick="setTeamPeriod('${p}')" style="padding:7px 18px;border-radius:99px;border:1.5px solid ${period===p?'#8B5CF6':'#E2E8F0'};background:${period===p?'#8B5CF6':'#fff'};color:${period===p?'#fff':'#64748B'};font-weight:700;font-size:13px;cursor:pointer;">${p==='daily'?'데일리':p==='weekly'?'주별':'월별'}</button>`).join('')}</div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">${memberCards}</div>
     <div class="card" style="overflow-x:auto;">
-      <h3 style="font-weight:700;font-size:15px;margin-bottom:16px;">📊 팀 KPI 비교 <span style="font-size:12px;color:#475569;font-weight:400;font-family:monospace;">(${pk})</span></h3>
+      <h3 style="font-weight:700;font-size:15px;margin-bottom:16px;color:#0F172A;">📊 팀 KPI 비교 <span style="font-size:12px;color:#64748B;font-weight:400;font-family:monospace;background:#F1F5F9;padding:2px 8px;border-radius:6px;">${pk}</span></h3>
       <table style="width:100%;font-size:12px;border-collapse:collapse;min-width:500px;">
-        <thead><tr style="border-bottom:1px solid #21262D;"><th style="text-align:left;padding:10px;color:#475569;font-weight:600;">지표</th>${MEMBERS.map(m=>`<th style="text-align:right;padding:10px;font-weight:800;white-space:nowrap;"><span style="color:${m.color};">${m.avatar}</span> <span style="color:#E2E8F0;">${m.name}</span></th>`).join('')}</tr></thead>
+        <thead><tr style="border-bottom:2px solid #F1F5F9;background:#F8FAFC;"><th style="text-align:left;padding:10px;color:#64748B;font-weight:600;">지표</th>${MEMBERS.map(m=>`<th style="text-align:right;padding:10px;font-weight:800;white-space:nowrap;"><span style="color:${m.color};">${m.avatar}</span> <span style="color:#1E293B;">${m.name}</span></th>`).join('')}</tr></thead>
         <tbody>${tableRows}</tbody>
       </table>
     </div>
@@ -497,7 +459,6 @@ function renderTeam(){
 }
 window.setTeamPeriod=p=>{period=p;renderTeam();};
 
-// ── BOOT ──
 initFirebase();
 </script>
 </body>
